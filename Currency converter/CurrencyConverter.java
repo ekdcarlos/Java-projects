@@ -1,70 +1,45 @@
 import java.util.Scanner;
 
 public class CurrencyConverter {
-    // Exchange rates
-    public static final double USD_TO_KSH = 129.42;
-    public static final double EUR_TO_KSH = 150.98;
-    public static final double USD_TO_EUR = 0.86;
+    public static void main(String[] args){
+        Scanner scanner = new Scanner(System.in); //Initialise scanner for user input
 
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        int choice;
+        //Define exchange rates
+        final double KES_TO_USD = 0.0078; //1 KES = 0.0078 USD
+        final double KES_TO_EUR = 0.0072; // 1KES = 0.0072 EUR
 
-        do {
-            System.out.println("\n=== CURRENCY CONVERTER MENU ===");
-            System.out.println("1. KSH to USD");
-            System.out.println("2. KSH to EUR");
-            System.out.println("3. USD to KSH");
-            System.out.println("4. USD to EUR");
-            System.out.println("5. EUR to KSH");
-            System.out.println("6. EUR to USD");
-            System.out.println("7. Exit");
-            System.out.print("Enter your choice (1-7): ");
+        //User input
+        System.out.println("Currency Converter: Kenya Shillings (KES) to USD or EUR");
+        System.out.print("Enter amount in Kenya Shillings (KES): ");
+        double kesAmount = scanner.nextDouble();
 
-            choice = scanner.nextInt();
+        //Choose currency
+        System.out.println("Choose currency to convert to: ");
+        System.out.println("1. US Dollar (USD)");
+        System.out.println("2. Euro (EUR)");
+        System.out.print("Enter your choice (1 or 2): ");
+        int choice = scanner.nextInt();
 
-            if (choice >= 1 && choice <= 6) {
-                System.out.print("Enter amount to convert: ");
-                double amount = scanner.nextDouble();
-                double result = 0;
-
-                switch (choice) {
-                    case 1: // KSH to USD
-                        result = amount / USD_TO_KSH;
-                        System.out.printf("%.2f KSH = %.2f USD%n", amount, result);
-                        break;
-
-                    case 2: // KSH to EUR
-                        result = amount / EUR_TO_KSH;
-                        System.out.printf("%.2f KSH = %.2f EUR%n", amount, result);
-                        break;
-
-                    case 3: // USD to KSH
-                        result = amount * USD_TO_KSH;
-                        System.out.printf("%.2f USD = %.2f KSH%n", amount, result);
-                        break;
-
-                    case 4: // USD to EUR
-                        result = amount * USD_TO_EUR;
-                        System.out.printf("%.2f USD = %.2f EUR%n", amount, result);
-                        break;
-
-                    case 5: // EUR to KSH
-                        result = amount * EUR_TO_KSH;
-                        System.out.printf("%.2f EUR = %.2f KSH%n", amount, result);
-                        break;
-
-                    case 6: // EUR to USD
-                        result = amount / USD_TO_EUR;
-                        System.out.printf("%.2f EUR = %.2f USD%n", amount, result);
-                        break;
+        //Validate input amount
+        if (kesAmount < 0 ){
+            System.out.println("Error: Please enter a positive amount!!");
+        }
+        else{
+            //Convert based on user's choice
+            if (choice == 1){
+                double usdAmount = kesAmount * KES_TO_USD;
+                System.out.printf("%.2f KES = %.2f USD%n", kesAmount, usdAmount);
                 }
-            } else if (choice != 7) {
-                System.out.println("Invalid choice! Please try again.");
+            else if(choice == 2){
+                double eurAmount = kesAmount * KES_TO_EUR;
+                System.out.printf("%.2f KES = %.2f EUR%n", kesAmount, eurAmount);
             }
-        } while (choice != 7);
+            else {
+                System.out.println("Error: Invalid choice. Please select 1 for USD or 2 for EUR. ");
+            }
+        }
 
-        System.out.println("Thank you for using Currency Converter!");
-        scanner.close();
+        scanner.close();//Close scanner
+
     }
 }
